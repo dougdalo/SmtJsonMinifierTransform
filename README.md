@@ -108,7 +108,7 @@ COPY target/json-minifier-smt-1.0.1-jar-with-dependencies.jar \
     "topics": "cdc.orders",
     "transforms": "jsonMinify",
     "transforms.jsonMinify.type": "com.dougdalo.kafka.connect.smt.JsonMinifierTransform",
-    "transforms.jsonMinify.field.names": "jsn_simulacao_motor"
+    "transforms.jsonMinify.field.names": "smt_field"
   }
 }
 ```
@@ -119,7 +119,7 @@ COPY target/json-minifier-smt-1.0.1-jar-with-dependencies.jar \
 {
   "transforms": "jsonMinify",
   "transforms.jsonMinify.type": "com.dougdalo.kafka.connect.smt.JsonMinifierTransform",
-  "transforms.jsonMinify.field.names": "jsn_simulacao_motor,jsn_resposta_bureau,jsn_dados_cliente"
+  "transforms.jsonMinify.field.names": "smt_field,smt_field1,smt_field2"
 }
 ```
 
@@ -130,7 +130,7 @@ COPY target/json-minifier-smt-1.0.1-jar-with-dependencies.jar \
 Enable `DEBUG` logging for the transform class to see per-field reduction metrics:
 
 ```
-[JsonMinifierTransform] field=jsn_simulacao_motor before=482931 after=289102 reduction=40.1%
+[JsonMinifierTransform] field=smt_field before=482931 after=289102 reduction=40.1%
 ```
 
 Any parsing failures are logged at `WARN` level with the field name and error message. The original value is always preserved on failure.
