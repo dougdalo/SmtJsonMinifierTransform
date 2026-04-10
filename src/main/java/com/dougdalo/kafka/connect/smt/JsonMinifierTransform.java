@@ -135,9 +135,9 @@ public class JsonMinifierTransform<R extends ConnectRecord<R>> implements Transf
             String minified = objectMapper.writeValueAsString(tree);
             int after = minified.length();
 
-            if (LOG.isDebugEnabled()) {
+            if (after < before) {
                 double reduction = (1.0 - (double) after / before) * 100;
-                LOG.debug("[JsonMinifierTransform] field={} before={} after={} reduction={:.1f}%",
+                LOG.info("[JsonMinifier] Field: {} | Original: {}B | Minified: {}B | Saved: {:.1f}%",
                     fieldName, before, after, reduction);
             }
 
